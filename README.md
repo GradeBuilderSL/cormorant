@@ -4,9 +4,18 @@
   <img src="doc/images/cormorant.png" alt="Cormorant" width="320"/>
 </p>
 
-A set of Vitis HLS kernels for Xilinx FPGAs together with a Python
-code-generator that compiles ONNX models to self-contained C projects that
-drive the kernels on the KV260.
+**Cormorant is an open-source framework (Apache 2.0) that runs ONNX neural networks on the AMD Kria KV260 FPGA board.** The hardware is synthesised once; a new model is a recompile, not a new bitstream. The scheduler is formally verified in Lean 4.
+
+It combines Vitis HLS kernels for Xilinx FPGAs with a Python code generator that compiles ONNX models to self-contained C projects that drive the kernels on the KV260.
+
+| Result | Value |
+|---|---|
+| Peak convolution throughput | 0.031 → 1.903 GOps/s |
+| MobileNetV1 memory pool | 27.3 → 11.1 MiB |
+| MNIST top-1, full test set | 98.92% |
+| Programmable logic power | 0.387 W |
+
+More about the project and the results: [gradebuilder.eu/en/cormorant](https://gradebuilder.eu/en/cormorant/). Related repositories: [Vivado block design](https://github.com/GradeBuilderSL/cormorant_hw_128), [kernel test stand](https://github.com/GradeBuilderSL/cormorant_test_stand).
 
 ---
 
@@ -33,7 +42,7 @@ CMake) and share the same `saturate_cast` / AP_TRN+AP_SAT saturation pattern.
 ### 1. Clone and initialise
 
 ```bash
-git clone <repo-url> cormorant && cd cormorant
+git clone https://github.com/GradeBuilderSL/cormorant.git && cd cormorant
 
 # Initialise the Vivado block-design submodule (needed for hardware builds)
 git submodule update --init
@@ -487,7 +496,7 @@ The `DataType` abstraction in `inference-scheduler/src/dtype.py` allows
 
 This work was supported by the **[dAIEDGE Open Call Programme](https://daiedge.eu/)**, funded by the **[European Union's Horizon Europe research and innovation programme](https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en)** under project number **#101120726**.
 
-Maintained by [GradeBuilder S.L.](https://laspi.pro/en) (Laspi).
+Maintained by [GradeBuilder S.L.](https://gradebuilder.eu/en/).
 ---
 
 ## License
